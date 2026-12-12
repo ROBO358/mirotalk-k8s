@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: mirotalk
-          image: mirotalk/p2p@sha256:2b18182eca59299989b4b86c65c8063cfb55566d4bc9fbdb1b8709b4146fb350
+          image: mirotalk/p2p:latest@sha256:2b18182eca59299989b4b86c65c8063cfb55566d4bc9fbdb1b8709b4146fb350
           ports:
             - name: http
               containerPort: 3000
