@@ -18,7 +18,12 @@ spec:
     spec:
       containers:
         - name: mirotalk
-          image: mirotalk/p2p:latest@sha256:2b18182eca59299989b4b86c65c8063cfb55566d4bc9fbdb1b8709b4146fb350
+          image: mirotalk/p2p:latest@sha256:3eb82599a3cde38364b6b9552bd89ab773bca7d618a7461f2e59291769c22cc3
+          # The server refuses to start without JWT_KEY. It only signs room tokens, so a new key at each start is enough.
+          command:
+            - sh
+            - -c
+            - JWT_KEY=$(node -p 'require("crypto").randomBytes(32).toString("hex")') exec node app/src/server.js
           ports:
             - name: http
               containerPort: 3000
@@ -37,10 +42,10 @@ spec:
           resources:
             requests:
               cpu: 50m
-              memory: 64Mi
+              memory: 256Mi
             limits:
               cpu: 500m
-              memory: 256Mi
+              memory: 512Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: false
