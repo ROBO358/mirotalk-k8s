@@ -16,6 +16,10 @@ spec:
       labels:
         app: mirotalk
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: mirotalk
           image: mirotalk/p2p:latest@sha256:3eb82599a3cde38364b6b9552bd89ab773bca7d618a7461f2e59291769c22cc3
@@ -24,6 +28,13 @@ spec:
             - sh
             - -c
             - JWT_KEY=$(node -p 'require("crypto").randomBytes(32).toString("hex")') exec node app/src/server.js
+          env:
+            # Nothing here uses the REST API, and its default key is public
+            - name: API_DISABLED
+              value: '["stats","token","meetings","meeting","join","slack"]'
+            # Otherwise the pages load a script from the server of the MiroTalk project
+            - name: STATS_ENABLED
+              value: "false"
           ports:
             - name: http
               containerPort: 3000
